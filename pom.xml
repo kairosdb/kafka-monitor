@@ -16,11 +16,11 @@
     <!-- Startup class -->
     <application.class>app.App</application.class>
 
-    <jooby.version>3.13.0</jooby.version>
+    <jooby.version>4.6.0</jooby.version>
     <junit.version>5.14.3</junit.version>
 
-    <maven.compiler.source>17</maven.compiler.source>
-    <maven.compiler.target>17</maven.compiler.target>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
     <maven.compiler.parameters>true</maven.compiler.parameters>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
@@ -47,7 +47,7 @@
     <dependency>
       <groupId>org.apache.kafka</groupId>
       <artifactId>kafka-clients</artifactId>
-      <version>4.4.0</version>
+      <version>4.3.2</version>
     </dependency>
 
     <dependency>

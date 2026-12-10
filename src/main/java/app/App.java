@@ -1,9 +1,6 @@
 package app;
 
-import edu.umd.cs.findbugs.annotations.NonNull;
 import io.jooby.Jooby;
-import io.jooby.Server;
-import io.jooby.ServerOptions;
 import org.kairosdb.kafka.monitor.KTMGuiceModule;
 import org.kairosdb.kafka.monitor.KafkaModule;
 import org.kairosdb.kafka.monitor.MetricsTrigger;

@@ -11,7 +11,6 @@ import io.jooby.Jooby;
 import io.jooby.guice.GuiceModule;
 import io.jooby.guice.JoobyModule;
 
-import javax.annotation.Nonnull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
@@ -25,7 +24,7 @@ public class KTMGuiceModule implements Extension
 	private List<Module> modules = new ArrayList<>();
 
 
-	public KTMGuiceModule(@Nonnull Module... modules)
+	public KTMGuiceModule(Module... modules)
 	{
 		Stream.of(modules).forEach(this.modules::add);
 	}
@@ -35,7 +34,7 @@ public class KTMGuiceModule implements Extension
 	}
 
 	@Override
-	public void install(@Nonnull Jooby application)
+	public void install(Jooby application) throws Exception
 	{
 		Environment env = application.getEnvironment();
 		modules.add(Modules.override(new JoobyModule(application)).with(new DurationConfigModule(application)));

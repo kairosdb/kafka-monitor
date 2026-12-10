@@ -33,8 +33,6 @@ import com.google.common.base.Ticker;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-import javax.annotation.CheckReturnValue;
-
 /**
  * An object that measures elapsed time in nanoseconds. It is useful to measure
  * elapsed time using this class instead of direct calls to {@link
@@ -87,8 +85,7 @@ public class Stopwatch {
 	 *
 	 * @since 15.0
 	 */
-	@CheckReturnValue
-	public static Stopwatch createUnstarted() {
+		public static Stopwatch createUnstarted() {
 		return new Stopwatch();
 	}
 
@@ -98,8 +95,7 @@ public class Stopwatch {
 	 *
 	 * @since 15.0
 	 */
-	@CheckReturnValue
-	public static Stopwatch createUnstarted(Ticker ticker) {
+		public static Stopwatch createUnstarted(Ticker ticker) {
 		return new Stopwatch(ticker);
 	}
 
@@ -109,8 +105,7 @@ public class Stopwatch {
 	 *
 	 * @since 15.0
 	 */
-	@CheckReturnValue
-	public static Stopwatch createStarted() {
+		public static Stopwatch createStarted() {
 		return new Stopwatch().start();
 	}
 
@@ -120,8 +115,7 @@ public class Stopwatch {
 	 *
 	 * @since 15.0
 	 */
-	@CheckReturnValue
-	public static Stopwatch createStarted(Ticker ticker) {
+		public static Stopwatch createStarted(Ticker ticker) {
 		return new Stopwatch(ticker).start();
 	}
 
@@ -138,8 +132,7 @@ public class Stopwatch {
 	 * and {@link #stop()} has not been called since the last call to {@code
 	 * start()}.
 	 */
-	@CheckReturnValue
-	public boolean isRunning() {
+		public boolean isRunning() {
 		return isRunning;
 	}
 
@@ -197,8 +190,7 @@ public class Stopwatch {
 	 *
 	 * @since 14.0 (since 10.0 as {@code elapsedTime()})
 	 */
-	@CheckReturnValue
-	public long elapsed(TimeUnit desiredUnit) {
+		public long elapsed(TimeUnit desiredUnit) {
 		return desiredUnit.convert(elapsedNanos(), NANOSECONDS);
 	}
 
