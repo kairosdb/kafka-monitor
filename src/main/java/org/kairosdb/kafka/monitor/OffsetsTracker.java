@@ -59,21 +59,35 @@ public class OffsetsTracker
 		groupStats.offsetChange(offset.getPartition(), offset.getOffset(), offset.getCommitTime());
 	}
 
+	//For testing
+	int getTrackedGroupCount()
+	{
+		return m_groupStatsMap.size();
+	}
+
 	public List<GroupStats> copyOfCurrentStats()
 	{
 		ImmutableList.Builder<GroupStats> builder = ImmutableList.builder();
 
 		for (Map.Entry<Pair<String, String>, GroupStats> groupStatsEntry : m_groupStatsMap.entrySet())
 		{
-			//Remove group stats if we don't own the topic or all offsets have expired
-			if (!m_topics.contains(groupStatsEntry.getValue().getTopic()) ||
-					groupStatsEntry.getValue().getOffsetStats().isEmpty())
+			//Remove group stats if we don't own the topic
+			if (!m_topics.contains(groupStatsEntry.getValue().getTopic()))
 			{
-				m_groupStatsMap.remove(groupStatsEntry);
+				m_groupStatsMap.remove(groupStatsEntry.getKey());
 				continue;  //We are not tracking this topic anymore
 			}
 
-			builder.add(groupStatsEntry.getValue().copyAndReset());
+			GroupStats copy = groupStatsEntry.getValue().copyAndReset();
+
+			//Remove group stats if all offsets have expired
+			if (copy.getOffsetStats().isEmpty())
+			{
+				m_groupStatsMap.remove(groupStatsEntry.getKey());
+				continue;
+			}
+
+			builder.add(copy);
 		}
 
 		return builder.build();

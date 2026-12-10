@@ -49,6 +49,7 @@ public class OffsetStat
 
 	public static long calculateDiff(long higher, long lower)
 	{
+		//This is to detect offset wrap around
 		if (lower > higher)
 		{
 			return (Long.MAX_VALUE - lower) + higher;
