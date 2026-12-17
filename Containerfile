@@ -22,6 +22,16 @@ RUN mvn package -DskipTests -B \
     # Rename to predictable name for runtime stage
     && cp target/kafka-topic-monitor-*.jar target/kafka-topic-monitor.jar
 
+# Plugins stage: resolve the metrics4j plugins and their dependencies from Maven Central
+FROM docker.io/library/maven:3-eclipse-temurin-17 AS plugins
+
+WORKDIR /build
+
+# The plugin version is read from the root pom
+COPY pom.xml .
+COPY tools/metrics4j-plugins/ tools/metrics4j-plugins/
+RUN tools/metrics4j-plugins/build.sh /out
+
 # Runtime stage
 
 FROM docker.io/library/eclipse-temurin:17-jre AS runtime
@@ -48,6 +58,9 @@ COPY --from=builder --chown=appuser:appgroup \
     /app/kafka-topic-monitor.jar
 
 COPY --chown=appuser:appgroup conf/ /app/conf/
+
+# Root-owned (no --chown) so the app cannot rewrite code it loads
+COPY --from=plugins /out/ /app/plugins/metrics4j/
 
 #RUN apk --no-cache upgrade \
 #    && rm -rf /var/cache/apk/* /tmp/* /var/tmp/*

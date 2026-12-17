@@ -38,5 +38,32 @@ docker build -t kafka-topic-monitor:latest -f Containerfile .
 
 Pre-built images are available at https://hub.docker.com/r/kairosdb/kafka-monitor
 
+## Metrics plugins
+The container image bundles the metrics4j plugins (kairosdb, prometheus, logback, otel and influxdb), each with its
+dependency jars, under `/app/plugins/metrics4j/{NAME}/`.  The files are root-owned and read-only to the app user.
+None of them are enabled by default; to use one, point `_folder` at its directory in your own metrics4j config,
+for example:
+
+```
+sinks {
+  pulse: {
+    _class: "org.kairosdb.metrics4jplugin.kairosdb.KairosSink"
+    _folder: "/app/plugins/metrics4j/kairosdb"
+    host-url: "https://kairos.example.com:443"
+  }
+}
+```
+
+To supply your config, mount it over `/app/conf/metrics4j.conf`, or override `JAVA_APP_OPTS` to point at another path
+(setting `METRICS4J_CONFIG` at run time has no effect, the image bakes it into `JAVA_APP_OPTS` when it is built):
+
+```sh
+docker run -e JAVA_APP_OPTS="-DMETRICS4J_CONFIG=/mnt/cfg/metrics4j.conf -Dlogback.configurationFile=/app/conf/logback-container.xml" ...
+```
+
+The plugin version follows `metrics4j.version` in `pom.xml`.  To bump it, run
+`tools/metrics4j-plugins/bump.sh <version>` (needs `mvn` and `gh`), review the diff, run `mvn test` and commit.
+The script also adds a module for any plugin that is new in that release.
+
 ## Configuration
 All configuration is done in application.conf see the comments in the file for details
