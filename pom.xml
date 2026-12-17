@@ -17,6 +17,7 @@
 
     <jooby.version>3.13.0</jooby.version>
     <junit.version>5.14.3</junit.version>
+    <metrics4j.version>1.0.8</metrics4j.version>
 
     <maven.compiler.source>17</maven.compiler.source>
     <maven.compiler.target>17</maven.compiler.target>
@@ -64,7 +65,7 @@
     <dependency>
       <groupId>org.kairosdb</groupId>
       <artifactId>metrics4j</artifactId>
-      <version>1.0.2</version>
+      <version>${metrics4j.version}</version>
     </dependency>
 
     <!-- Tests -->

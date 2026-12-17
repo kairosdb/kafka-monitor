@@ -4,6 +4,7 @@
 target/*
 build/*
 */target/*
+**/target/
 out/*
 dependency.txt
 .idea

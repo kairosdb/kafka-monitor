@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.kairosdb.kafka-monitor</groupId>
+  <artifactId>metrics4j-plugins</artifactId>
+  <version>1.0</version>
+  <packaging>pom</packaging>
+
+  <!-- metrics4j.version has no default on purpose: pass -Dmetrics4j.version=... -->
+
+  <modules>
+    <module>influxdb</module>
+    <module>kairosdb</module>
+    <module>logback</module>
+    <module>otel</module>
+    <module>prometheus</module>
+  </modules>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+          <executions>
+            <execution>
+              <id>stage-plugin</id>
+              <phase>package</phase>
+              <goals><goal>copy-dependencies</goal></goals>
+              <configuration>
+                <includeScope>runtime</includeScope>
+                <outputDirectory>${project.build.directory}/plugin</outputDirectory>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

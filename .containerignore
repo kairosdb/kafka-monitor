@@ -32,7 +32,8 @@ log/
 how_to_build.txt
 
 # Build tools (used for alternative build, not container)
-tools/
+tools/*
+!tools/metrics4j-plugins
 build.js
 definitions.xml
 deploy.sh
