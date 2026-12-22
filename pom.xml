@@ -12,7 +12,7 @@
   <name>kafka-topic-monitor</name>
 
   <properties>
-    <revision>2.1.5-SNAPSHOT</revision>
+    <revision>2.2.0-SNAPSHOT</revision>
     <!-- Startup class -->
     <application.class>app.App</application.class>
 
@@ -65,7 +65,7 @@
     <dependency>
       <groupId>org.kairosdb</groupId>
       <artifactId>metrics4j</artifactId>
-      <version>1.0.7</version>
+      <version>1.0.8</version>
     </dependency>
 
     <!-- Tests -->

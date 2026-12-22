@@ -69,7 +69,7 @@ public class OffsetsTracker
 			if (!m_topics.contains(groupStatsEntry.getValue().getTopic()) ||
 					groupStatsEntry.getValue().getOffsetStats().isEmpty())
 			{
-				m_groupStatsMap.remove(groupStatsEntry);
+				m_groupStatsMap.remove(groupStatsEntry.getKey());
 				continue;  //We are not tracking this topic anymore
 			}
 
